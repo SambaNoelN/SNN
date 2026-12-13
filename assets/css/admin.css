@@ -89,6 +89,22 @@
 .overview-card small, .overview-card strong { display: block; }
 .overview-card small { margin-bottom: 9px; color: #81877c; font-size: 10px; }
 .overview-card strong { color: #38422f; font-family: Georgia, serif; font-size: 27px; font-weight: 400; }
+.analytics-status { margin: 0 0 16px; color: #788071; font-size: 11px; }
+.analytics-status.is-error { color: #9c3d30; }
+.analytics-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 20px; }
+.analytics-metric { min-width: 0; padding: 13px; border: 1px solid #e8ebe4; border-radius: 7px; background: #fbfcfa; }
+.analytics-metric small, .analytics-metric strong { display: block; }
+.analytics-metric small { min-height: 28px; color: #81877c; font-size: 9px; }
+.analytics-metric strong { margin-top: 6px; color: #38422f; font-family: Georgia, serif; font-size: 24px; font-weight: 400; }
+.analytics-chart { height: 128px; display: flex; align-items: flex-end; gap: 4px; padding: 8px 0 0; border-bottom: 1px solid #dfe3da; }
+.analytics-bar { min-width: 2px; flex: 1 1 0; border-radius: 3px 3px 0 0; background: #98a77c; }
+.analytics-bar.is-level-0 { height: 3px; background: #dfe3da; }
+.analytics-bar.is-level-1 { height: 20%; }
+.analytics-bar.is-level-2 { height: 40%; }
+.analytics-bar.is-level-3 { height: 60%; }
+.analytics-bar.is-level-4 { height: 80%; }
+.analytics-bar.is-level-5 { height: 100%; background: #65764a; }
+.analytics-range-labels { display: flex; justify-content: space-between; padding-top: 7px; color: #858a81; font-size: 9px; }
 .content-tip { padding: 17px 19px; border: 1px solid #e2e8d9; border-radius: 9px; background: #f2f5ee; color: #5b654e; font-size: 11px; }
 .content-tip strong { display: block; margin-bottom: 4px; color: #45523a; }
 .visibility-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -114,6 +130,7 @@
   .admin-topbar { min-height: 58px; padding: 8px 16px; }
   .save-status { display: none; }
   .editor-main { padding-top: 28px; }
+  .analytics-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (max-width: 520px) {
@@ -122,6 +139,7 @@
   .preview-button { font-size: 10px; }
   .save-button { font-size: 10px; }
   .editor-grid, .overview-grid, .visibility-list { grid-template-columns: 1fr; }
+  .analytics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .editor-card { padding: 18px 15px; }
   .item-editor { padding: 13px; }
 }

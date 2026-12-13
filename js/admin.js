@@ -207,9 +207,11 @@ const uploadField = (container, path, label, kind = "image") => {
 
 const defaultItem = (type) => ({
   service: { title: "", description: "" },
-  project: { category: "", title: "", description: "", image: "", alt: "", technologies: [], linkLabel: "View project", link: "" },
+  project: { category: "", title: "", description: "", image: "", alt: "", contribution: "", outcome: "", technologies: [], linkLabel: "View project", link: "", sourceUrl: "" },
   photo: { category: "", title: "", image: "", alt: "" },
-  social: { label: "", url: "" }
+  social: { label: "", url: "" },
+  education: { institution: "", qualification: "", period: "", detail: "" },
+  experience: { organization: "", role: "", period: "", detail: "" }
 }[type]);
 
 const listEditor = (title, description, path, type, fields) => {
@@ -362,9 +364,57 @@ const renderOverview = () => {
     grid.append(item);
   });
   editorMain.append(grid);
+
+  const analyticsCard = card("Portfolio traffic", "Daily aggregate page views and link clicks only. No visitor identifiers are saved; page views are not unique people.");
+  const analyticsStatus = element("p", "analytics-status", "Loading traffic data…");
+  const analyticsMetrics = element("div", "analytics-grid");
+  const analyticsChart = element("div", "analytics-chart");
+  analyticsChart.setAttribute("role", "list");
+  analyticsChart.setAttribute("aria-label", "Daily page views over the last 30 days");
+  const rangeLabels = element("div", "analytics-range-labels");
+  analyticsCard.append(analyticsStatus, analyticsMetrics, analyticsChart, rangeLabels);
+  editorMain.append(analyticsCard);
+
+  api("/api/admin/analytics").then((data) => {
+    const metrics = [
+      ["Page views today", data.today.pageViews],
+      ["Page views · 7 days", data.last7Days.pageViews],
+      ["Page views · 30 days", data.last30Days.pageViews],
+      ["CV clicks · 30 days", data.last30Days.cvDownloads],
+      ["Project clicks · 30 days", data.last30Days.projectClicks]
+    ];
+    analyticsMetrics.replaceChildren(...metrics.map(([label, count]) => {
+      const metric = element("div", "analytics-metric");
+      metric.append(element("small", "", label), element("strong", "", String(count)));
+      return metric;
+    }));
+
+    const maxPageViews = Math.max(1, ...data.daily.map((day) => day.pageViews));
+    analyticsChart.replaceChildren(...data.daily.map((day) => {
+      const bar = element("span", `analytics-bar is-level-${day.pageViews === 0
+        ? 0
+        : Math.min(5, Math.ceil(day.pageViews / maxPageViews * 5))}`);
+      const label = `${day.date}: ${day.pageViews} page views`;
+      bar.title = label;
+      bar.setAttribute("role", "listitem");
+      bar.setAttribute("aria-label", label);
+      return bar;
+    }));
+    rangeLabels.replaceChildren(
+      element("span", "", data.daily[0]?.date ?? ""),
+      element("span", "", data.daily.at(-1)?.date ?? "")
+    );
+    analyticsStatus.textContent = data.last30Days.pageViews
+      ? "Daily page views · last 30 days"
+      : "No public page views recorded yet. Counting starts with the next visit.";
+  }).catch((error) => {
+    analyticsStatus.classList.add("is-error");
+    analyticsStatus.textContent = `Traffic data could not be loaded: ${error.message}`;
+  });
+
   const tip = element("div", "content-tip");
   tip.append(element("strong", "", "Your content, your way"),
-    element("span", "", "Choose a section from the menu to edit it. Save your changes when you’re ready, then preview the live page."));
+    element("span", "", "Choose a section from the menu to edit it. Save your changes when you’re ready, then preview the live page. Traffic counts are page views, not unique people."));
   editorMain.append(tip);
 };
 
@@ -403,6 +453,21 @@ const renderHome = () => {
     textField(grid, "about.title", "Heading", { wide: true });
   });
   textListEditor("About paragraphs", "Add one paragraph per card, then change their order or remove one.", "about.paragraphs", "Paragraph", 4);
+  cardGrid("Profile bar", "Optional details shown when visitors open Profile in the top navigation.", (grid) => {
+    textField(grid, "profile.intro", "Profile introduction", { multiline: true, rows: 3, wide: true });
+  });
+  listEditor("Education", "Optional. Add only education details you want to share publicly.", "profile.education", "education", [
+    { key: "qualification", label: "Qualification or program" },
+    { key: "institution", label: "School or institution" },
+    { key: "period", label: "Dates or period" },
+    { key: "detail", label: "Additional detail", multiline: true, rows: 3, wide: true }
+  ]);
+  listEditor("Work experience", "Optional. Include an employer and role only if you want them shown.", "profile.experience", "experience", [
+    { key: "role", label: "Role" },
+    { key: "organization", label: "Employer or organization" },
+    { key: "period", label: "Dates or period" },
+    { key: "detail", label: "Responsibilities or achievement", multiline: true, rows: 3, wide: true }
+  ]);
 };
 
 const renderServices = () => {
@@ -425,9 +490,12 @@ const renderProjects = () => {
     { key: "description", label: "Description", multiline: true, rows: 3, wide: true },
     { key: "image", label: "Preview image", upload: "image" },
     { key: "alt", label: "Image description", wide: true },
+    { key: "contribution", label: "My contribution", multiline: true, rows: 3, wide: true, hint: "Optional. Describe what you personally built or decided." },
+    { key: "outcome", label: "Outcome", multiline: true, rows: 3, wide: true, hint: "Optional. Use a real result or lesson; do not guess metrics." },
     { key: "technologies", label: "Technologies", list: true, multiline: true, rows: 3, wide: true, hint: "Put one technology on each line." },
     { key: "linkLabel", label: "Project button label" },
-    { key: "link", label: "Project link", hint: "Use a full HTTPS URL; leave empty to hide the button." }
+    { key: "link", label: "Live project URL", hint: "Use a full HTTPS URL; leave empty to hide the button." },
+    { key: "sourceUrl", label: "Source code URL", hint: "Optional HTTPS repository link; leave empty if the code is private." }
   ]);
 };
 
@@ -450,12 +518,21 @@ const renderContact = () => {
     textField(grid, "contact.label", "Section label");
     textField(grid, "contact.title", "Heading");
     textField(grid, "contact.intro", "Description", { multiline: true, rows: 3, wide: true });
-    textField(grid, "contact.email", "Public email address", { type: "email", wide: true });
+    textField(grid, "contact.email", "Public email address", {
+      type: "email",
+      wide: true,
+      hint: "When set, the contact form opens a prefilled email draft in the visitor’s email app."
+    });
     textField(grid, "contact.nameLabel", "Name field label");
     textField(grid, "contact.emailLabel", "Email field label");
     textField(grid, "contact.messageLabel", "Message field label");
     textField(grid, "contact.submitLabel", "Form button label");
-    textField(grid, "contact.formNote", "Form confirmation", { multiline: true, rows: 2, wide: true });
+    textField(grid, "contact.formNote", "Form note", {
+      multiline: true,
+      rows: 2,
+      wide: true,
+      hint: "Displayed when no public email is configured."
+    });
   });
   listEditor("Social links", "Leave a URL blank to keep that link hidden.", "contact.socialLinks", "social", [
     { key: "label", label: "Link label" },

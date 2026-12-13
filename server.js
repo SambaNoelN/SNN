@@ -133,6 +133,7 @@ function validateContent(value) {
   const navigation = requireObject(data.navigation, "Navigation");
   const hero = requireObject(data.hero, "Home section");
   const about = requireObject(data.about, "About section");
+  const profile = requireObject(data.profile, "Profile details");
   const services = requireObject(data.services, "Services section");
   const projects = requireObject(data.projects, "Projects section");
   const gallery = requireObject(data.gallery, "Gallery section");
@@ -183,6 +184,27 @@ function validateContent(value) {
       paragraphs: textList(about.paragraphs, "About paragraphs", 8).map((item, index) =>
         text(item, `About paragraph ${index + 1}`, 1200))
     },
+    profile: {
+      intro: text(profile.intro, "Profile introduction", 800),
+      education: requireArray(profile.education, "Education", 12).map((item, index) => {
+        const education = requireObject(item, `Education entry ${index + 1}`);
+        return {
+          institution: text(education.institution, `Education entry ${index + 1} institution`, 160),
+          qualification: text(education.qualification, `Education entry ${index + 1} qualification`, 160),
+          period: text(education.period, `Education entry ${index + 1} period`, 80),
+          detail: text(education.detail, `Education entry ${index + 1} detail`, 800)
+        };
+      }),
+      experience: requireArray(profile.experience, "Work experience", 12).map((item, index) => {
+        const experience = requireObject(item, `Work experience entry ${index + 1}`);
+        return {
+          organization: text(experience.organization, `Work experience entry ${index + 1} organization`, 160),
+          role: text(experience.role, `Work experience entry ${index + 1} role`, 160),
+          period: text(experience.period, `Work experience entry ${index + 1} period`, 80),
+          detail: text(experience.detail, `Work experience entry ${index + 1} detail`, 800)
+        };
+      })
+    },
     services: {
       label: text(services.label, "Services label", 80),
       items: requireArray(services.items, "Services", 20).map((item, index) => {
@@ -205,9 +227,18 @@ function validateContent(value) {
           description: text(project.description, `Project ${index + 1} description`, 1000),
           image: cleanImage(project.image, `Project ${index + 1} image`),
           alt: text(project.alt, `Project ${index + 1} image description`, 240),
+          contribution: text(project.contribution ?? "", `Project ${index + 1} contribution`, 800),
+          outcome: text(project.outcome ?? "", `Project ${index + 1} outcome`, 800),
           technologies: textList(project.technologies, `Project ${index + 1} technologies`, 16),
           linkLabel: text(project.linkLabel, `Project ${index + 1} link label`, 80),
-          link: cleanHref(project.link, `Project ${index + 1} link`)
+          link: cleanHref(project.link, `Project ${index + 1} link`),
+          sourceUrl: (() => {
+            const url = cleanHref(project.sourceUrl ?? "", `Project ${index + 1} source URL`);
+            if (url && !/^https:\/\//i.test(url)) {
+              throw new HttpError(400, `Project ${index + 1} source URL must be an HTTPS URL.`);
+            }
+            return url;
+          })()
         };
       })
     },
@@ -290,7 +321,18 @@ function createApp(options = {}) {
   const dataDir = resolve(options.dataDir ?? process.env.DATA_DIR ?? join(root, "data"));
   const uploadDir = resolve(options.uploadDir ?? process.env.UPLOAD_DIR ?? join(root, "uploads"));
   const setupToken = options.setupToken ?? process.env.CMS_SETUP_TOKEN ?? "";
+  const ownerUsername = options.ownerUsername ?? process.env.CMS_ADMIN_USERNAME ?? "";
+  const ownerPassword = options.ownerPassword ?? process.env.CMS_ADMIN_PASSWORD ?? "";
   const secureCookies = options.secureCookies ?? process.env.NODE_ENV === "production";
+  if (Boolean(ownerUsername) !== Boolean(ownerPassword)) {
+    throw new Error("Set both CMS_ADMIN_USERNAME and CMS_ADMIN_PASSWORD, or leave both unset.");
+  }
+  if (ownerUsername && (!/^[A-Za-z0-9._-]{3,64}$/.test(ownerUsername.trim()) || ownerPassword.length < 12 || ownerPassword.length > 200)) {
+    throw new Error("CMS_ADMIN_USERNAME must be 3–64 letters, numbers, dots, dashes, or underscores, and CMS_ADMIN_PASSWORD must be 12–200 characters.");
+  }
+  const ownerCredentials = ownerUsername
+    ? { username: ownerUsername.trim(), password: ownerPassword }
+    : null;
   mkdirSync(dataDir, { recursive: true });
   mkdirSync(uploadDir, { recursive: true });
 
@@ -314,6 +356,12 @@ function createApp(options = {}) {
       id INTEGER PRIMARY KEY CHECK (id = 1),
       data_json TEXT NOT NULL,
       updated_at INTEGER NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS analytics_daily (
+      day TEXT NOT NULL,
+      metric TEXT NOT NULL CHECK (metric IN ('page_view', 'cv_download', 'project_click')),
+      count INTEGER NOT NULL DEFAULT 0 CHECK (count >= 0),
+      PRIMARY KEY (day, metric)
     );
   `);
   const sessionColumns = database.pragma("table_info(sessions)").map((column) => column.name);
@@ -363,6 +411,20 @@ function createApp(options = {}) {
     return session ?? null;
   };
 
+  const recordAnalyticsMetric = (metric) => {
+    const day = new Date().toISOString().slice(0, 10);
+    database.prepare(`
+      INSERT INTO analytics_daily (day, metric, count) VALUES (?, ?, 1)
+      ON CONFLICT(day, metric) DO UPDATE SET count = count + 1
+    `).run(day, metric);
+  };
+
+  const shouldTrackPublicRequest = (request) => {
+    const userAgent = request.get("user-agent") ?? "";
+    if (/bot|crawler|spider|slurp|preview|facebookexternalhit|pingdom|uptimerobot/i.test(userAgent)) return false;
+    return !sessionFromRequest(request)?.admin_id;
+  };
+
   const requireSameOrigin = (request) => {
     const origin = request.get("origin");
     if (!origin) return;
@@ -395,6 +457,13 @@ function createApp(options = {}) {
     next();
   };
 
+  const requireAdminSession = (request, _response, next) => {
+    const session = sessionFromRequest(request);
+    if (!session?.admin_id) return next(new HttpError(401, "Please sign in to continue."));
+    request.cmsSession = session;
+    next();
+  };
+
   const loginLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
     limit: 10,
@@ -402,13 +471,20 @@ function createApp(options = {}) {
     legacyHeaders: false,
     handler: (_request, response) => response.status(429).json({ error: "Too many sign-in attempts. Try again in 15 minutes." })
   });
+  const analyticsEventLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 120,
+    standardHeaders: true,
+    legacyHeaders: false,
+    handler: (_request, response) => response.status(429).json({ error: "Too many analytics events. Try again later." })
+  });
 
   app.get("/api/auth/status", (request, response) => {
     const session = sessionFromRequest(request);
     const adminExists = Boolean(database.prepare("SELECT id FROM admins LIMIT 1").get());
     response.set("Cache-Control", "no-store").json({
-      setupRequired: !adminExists,
-      setupConfigured: setupToken.length >= 32,
+      setupRequired: !adminExists && !ownerCredentials,
+      setupConfigured: !ownerCredentials && setupToken.length >= 32,
       authenticated: Boolean(session?.admin_id),
       username: session?.admin_id
         ? database.prepare("SELECT username FROM admins WHERE id = ?").get(session.admin_id)?.username ?? ""
@@ -429,6 +505,7 @@ function createApp(options = {}) {
   });
 
   app.post("/api/setup", loginLimiter, requireCsrf, async (request, response) => {
+    if (ownerCredentials) throw new HttpError(403, "Account setup is disabled while owner credentials are configured.");
     if (database.prepare("SELECT id FROM admins LIMIT 1").get()) throw new HttpError(409, "Admin setup has already been completed.");
     if (setupToken.length < 32) throw new HttpError(503, "Set CMS_SETUP_TOKEN to a random value of at least 32 characters before creating the admin account.");
     const body = requireObject(request.body, "Setup details");
@@ -455,9 +532,26 @@ function createApp(options = {}) {
     const body = requireObject(request.body, "Sign-in details");
     const username = cleanText(body.username, "Username", 64);
     const password = cleanPassword(body.password, "Password");
-    const admin = database.prepare("SELECT id, username, password_hash FROM admins WHERE username = ?").get(username);
-    const accepted = await verifyPassword(password, admin?.password_hash ?? await hashPassword("invalid-login"));
-    if (!admin || !accepted) throw new HttpError(401, "The username or password is incorrect.");
+    let admin;
+    if (ownerCredentials) {
+      if (!equalText(username, ownerCredentials.username) || !equalText(password, ownerCredentials.password)) {
+        throw new HttpError(401, "The username or password is incorrect.");
+      }
+      admin = database.prepare("SELECT id, username, password_hash FROM admins WHERE id = 1").get();
+      if (!admin || admin.username !== ownerCredentials.username
+        || !await verifyPassword(ownerCredentials.password, admin.password_hash)) {
+        const passwordHash = await hashPassword(ownerCredentials.password);
+        database.prepare(`
+          INSERT INTO admins (id, username, password_hash, created_at) VALUES (1, ?, ?, ?)
+          ON CONFLICT(id) DO UPDATE SET username = excluded.username, password_hash = excluded.password_hash
+        `).run(ownerCredentials.username, passwordHash, Date.now());
+        admin = database.prepare("SELECT id, username FROM admins WHERE id = 1").get();
+      }
+    } else {
+      admin = database.prepare("SELECT id, username, password_hash FROM admins WHERE username = ?").get(username);
+      const accepted = await verifyPassword(password, admin?.password_hash ?? await hashPassword("invalid-login"));
+      if (!admin || !accepted) throw new HttpError(401, "The username or password is incorrect.");
+    }
     if (request.cmsTokenHash) database.prepare("DELETE FROM sessions WHERE token_hash = ?").run(request.cmsTokenHash);
     const csrfToken = createSession(database, response, admin.id, secureCookies);
     response.set("Cache-Control", "no-store").json({ username: admin.username, csrfToken });
@@ -487,6 +581,54 @@ function createApp(options = {}) {
     response.set("Cache-Control", "no-store").json({
       content: validateContent(mergeDefaults(defaultContent, JSON.parse(record.data_json))),
       updatedAt: record.updated_at
+    });
+  });
+
+  app.post("/api/analytics/event", analyticsEventLimiter, (request, response) => {
+    if (!request.get("origin")) throw new HttpError(403, "This request could not be verified.");
+    requireSameOrigin(request);
+    if (!shouldTrackPublicRequest(request)) return response.status(204).end();
+
+    const body = requireObject(request.body, "Analytics event");
+    const event = body.event;
+    if (event !== "cv_download" && event !== "project_click") {
+      throw new HttpError(400, "The analytics event is not supported.");
+    }
+    recordAnalyticsMetric(event);
+    response.status(204).end();
+  });
+
+  app.get("/api/admin/analytics", requireAdminSession, (_request, response) => {
+    const today = new Date().toISOString().slice(0, 10);
+    const firstDay = new Date(Date.now() - 29 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+    const rows = database.prepare(
+      "SELECT day, metric, count FROM analytics_daily WHERE day >= ? AND day <= ?"
+    ).all(firstDay, today);
+    const countsByDay = new Map();
+    for (const row of rows) {
+      const daily = countsByDay.get(row.day) ?? { pageViews: 0, cvDownloads: 0, projectClicks: 0 };
+      if (row.metric === "page_view") daily.pageViews = row.count;
+      if (row.metric === "cv_download") daily.cvDownloads = row.count;
+      if (row.metric === "project_click") daily.projectClicks = row.count;
+      countsByDay.set(row.day, daily);
+    }
+    const daily = Array.from({ length: 30 }, (_, index) => {
+      const date = new Date(Date.parse(`${firstDay}T00:00:00Z`) + index * 24 * 60 * 60 * 1000)
+        .toISOString()
+        .slice(0, 10);
+      return { date, ...(countsByDay.get(date) ?? { pageViews: 0, cvDownloads: 0, projectClicks: 0 }) };
+    });
+    const totals = (days) => days.reduce((sum, day) => ({
+      pageViews: sum.pageViews + day.pageViews,
+      cvDownloads: sum.cvDownloads + day.cvDownloads,
+      projectClicks: sum.projectClicks + day.projectClicks
+    }), { pageViews: 0, cvDownloads: 0, projectClicks: 0 });
+
+    response.set("Cache-Control", "no-store").json({
+      today: totals(daily.slice(-1)),
+      last7Days: totals(daily.slice(-7)),
+      last30Days: totals(daily),
+      daily
     });
   });
 
@@ -529,8 +671,19 @@ function createApp(options = {}) {
       response.setHeader("Cache-Control", "public, max-age=31536000, immutable");
     }
   }));
-  app.get("/", (_request, response) => response.sendFile(join(root, "index.html")));
-  app.get("/index.html", (_request, response) => response.sendFile(join(root, "index.html")));
+  const servePortfolio = (request, response) => {
+    response.once("finish", () => {
+      if (request.method !== "GET" || response.statusCode !== 200 || !shouldTrackPublicRequest(request)) return;
+      try {
+        recordAnalyticsMetric("page_view");
+      } catch (error) {
+        console.error("Could not record the portfolio page view.", error);
+      }
+    });
+    response.sendFile(join(root, "index.html"));
+  };
+  app.get("/", servePortfolio);
+  app.get("/index.html", servePortfolio);
   app.get("/admin", (_request, response) => response.sendFile(join(root, "admin.html")));
   app.get("/admin/", (_request, response) => response.sendFile(join(root, "admin.html")));
   app.use("/api", (_request, response) => response.status(404).json({ error: "API endpoint not found." }));
@@ -555,6 +708,7 @@ function createApp(options = {}) {
   app.locals.close = () => database.close();
   app.locals.isAdminConfigured = () => Boolean(database.prepare("SELECT id FROM admins LIMIT 1").get());
   app.locals.isSetupConfigured = () => setupToken.length >= 32;
+  app.locals.isOwnerCredentialsConfigured = () => Boolean(ownerCredentials);
   return app;
 }
 
@@ -564,7 +718,7 @@ if (scriptPath === fileURLToPath(import.meta.url)) {
   const port = Number(process.env.PORT ?? 3000);
   const server = app.listen(port, () => {
     console.log(`Portfolio and CMS are running at http://localhost:${port}`);
-    if (!app.locals.isAdminConfigured() && !app.locals.isSetupConfigured()) {
+    if (!app.locals.isAdminConfigured() && !app.locals.isSetupConfigured() && !app.locals.isOwnerCredentialsConfigured()) {
       console.error("Set CMS_SETUP_TOKEN before opening /admin to create the first admin account.");
     }
   });

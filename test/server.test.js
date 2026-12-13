@@ -56,6 +56,8 @@ test("admin setup, authentication, content updates, and persistence", async () =
   }));
   assert.equal(homepage.status, 200);
   assert.match(homepage.html, /href="\/admin"/);
+  assert.equal((await request("/api/admin/analytics")).status, 401);
+  await fetch(baseUrl, { headers: { "User-Agent": "TestBot/1.0" } });
 
   for (const privatePath of ["/server.js", "/package.json", "/test/server.test.js", "/data/default-content.json"]) {
     assert.equal((await request(privatePath)).status, 404, `${privatePath} should not be publicly served`);
@@ -77,11 +79,42 @@ test("admin setup, authentication, content updates, and persistence", async () =
   const signedIn = await request("/api/auth/status").then((response) => response.json());
   assert.equal(signedIn.authenticated, true);
   assert.equal(signedIn.username, "portfolio-admin");
+  await request("/");
+
+  for (const event of ["cv_download", "project_click"]) {
+    const eventResponse = await fetch(`${baseUrl}/api/analytics/event`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Origin: baseUrl },
+      body: JSON.stringify({ event })
+    });
+    assert.equal(eventResponse.status, 204);
+  }
+  const analytics = await request("/api/admin/analytics").then((response) => response.json());
+  assert.equal(analytics.today.pageViews, 1);
+  assert.equal(analytics.today.cvDownloads, 1);
+  assert.equal(analytics.today.projectClicks, 1);
+  assert.equal(analytics.daily.length, 30);
+
+  const invalidEvent = await fetch(`${baseUrl}/api/analytics/event`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Origin: baseUrl },
+    body: JSON.stringify({ event: "email_address" })
+  });
+  assert.equal(invalidEvent.status, 400);
+  const crossOriginEvent = await fetch(`${baseUrl}/api/analytics/event`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Origin: "https://example.com" },
+    body: JSON.stringify({ event: "project_click" })
+  });
+  assert.equal(crossOriginEvent.status, 403);
 
   const original = await request("/api/content").then((response) => response.json());
   const updatedContent = structuredClone(original.content);
   updatedContent.site.title = "Updated portfolio title";
   updatedContent.projects.items[0].title = "Featured app";
+  updatedContent.projects.items[0].contribution = "Built the grade-entry and calculation experience.";
+  updatedContent.projects.items[0].outcome = "Reduced repeated manual grade calculations.";
+  updatedContent.projects.items[0].sourceUrl = "https://github.com/example/report-card";
   updatedContent.projects.items[0].linkLabel = "Open the app";
   updatedContent.projects.items.push({
     category: "New work",
@@ -103,6 +136,18 @@ test("admin setup, authentication, content updates, and persistence", async () =
   updatedContent.marquee.items.push("Accessibility");
   updatedContent.tools.items = ["HTML", "CSS", "Accessibility"];
   updatedContent.visibility.gallery = false;
+  updatedContent.profile.education.push({
+    institution: "Example College",
+    qualification: "Web Development",
+    period: "2020–2022",
+    detail: "Focused on frontend development."
+  });
+  updatedContent.profile.experience.push({
+    organization: "Example Studio",
+    role: "Web Developer",
+    period: "2023–2024",
+    detail: "Built responsive client websites."
+  });
   const unauthorizedUpdate = await request("/api/content", {
     method: "PUT",
     headers: { "Content-Type": "application/json", Origin: baseUrl },
@@ -120,11 +165,16 @@ test("admin setup, authentication, content updates, and persistence", async () =
   assert.equal(savedContent.site.title, "Updated portfolio title");
   assert.equal(savedContent.projects.items.length, original.content.projects.items.length + 1);
   assert.equal(savedContent.projects.items[0].linkLabel, "Open the app");
+  assert.equal(savedContent.projects.items[0].contribution, "Built the grade-entry and calculation experience.");
+  assert.equal(savedContent.projects.items[0].outcome, "Reduced repeated manual grade calculations.");
+  assert.equal(savedContent.projects.items[0].sourceUrl, "https://github.com/example/report-card");
   assert.equal(savedContent.services.items.length, original.content.services.items.length - 1);
   assert.equal(savedContent.gallery.items.length, original.content.gallery.items.length + 1);
   assert.equal(savedContent.marquee.items.at(-1), "Accessibility");
   assert.deepEqual(savedContent.tools.items, ["HTML", "CSS", "Accessibility"]);
   assert.equal(savedContent.visibility.gallery, false);
+  assert.equal(savedContent.profile.education[0].institution, "Example College");
+  assert.equal(savedContent.profile.experience[0].role, "Web Developer");
 
   const uploadForm = new FormData();
   uploadForm.append("file", new Blob([
@@ -164,6 +214,71 @@ test("admin setup, authentication, content updates, and persistence", async () =
   assert.equal(storedContent.content.visibility.gallery, false);
 });
 
+test("configured owner credentials sign in directly without account setup", async () => {
+  const ownerDataDir = await mkdtemp(join(tmpdir(), "portfolio-cms-owner-data-"));
+  const ownerUploadDir = await mkdtemp(join(tmpdir(), "portfolio-cms-owner-uploads-"));
+  const ownerApp = createApp({
+    dataDir: ownerDataDir,
+    uploadDir: ownerUploadDir,
+    ownerUsername: "site-owner",
+    ownerPassword: "Secure-owner-password-2026!"
+  });
+  const ownerServer = ownerApp.listen(0, "127.0.0.1");
+
+  try {
+    await new Promise((resolve) => ownerServer.once("listening", resolve));
+    const ownerBaseUrl = `http://127.0.0.1:${ownerServer.address().port}`;
+    let ownerCookie = "";
+    const ownerRequest = async (path, options = {}) => fetch(`${ownerBaseUrl}${path}`, {
+      ...options,
+      headers: {
+        ...(options.headers ?? {}),
+        ...(ownerCookie ? { Cookie: ownerCookie } : {})
+      }
+    });
+    const csrfResponse = await ownerRequest("/api/auth/csrf");
+    ownerCookie = csrfResponse.headers.getSetCookie()[0].split(";")[0];
+    let ownerCsrfToken = (await csrfResponse.json()).csrfToken;
+
+    const initialStatus = await ownerRequest("/api/auth/status").then((response) => response.json());
+    assert.equal(initialStatus.setupRequired, false);
+    assert.equal(initialStatus.setupConfigured, false);
+
+    const invalidLogin = await ownerRequest("/api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-CSRF-Token": ownerCsrfToken, Origin: ownerBaseUrl },
+      body: JSON.stringify({ username: "site-owner", password: "wrong-password" })
+    });
+    assert.equal(invalidLogin.status, 401);
+
+    const loginResponse = await ownerRequest("/api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-CSRF-Token": ownerCsrfToken, Origin: ownerBaseUrl },
+      body: JSON.stringify({ username: "site-owner", password: "Secure-owner-password-2026!" })
+    });
+    assert.equal(loginResponse.status, 200);
+    ownerCookie = loginResponse.headers.getSetCookie()[0].split(";")[0];
+    ownerCsrfToken = (await loginResponse.json()).csrfToken;
+
+    const signedIn = await ownerRequest("/api/auth/status").then((response) => response.json());
+    assert.equal(signedIn.authenticated, true);
+    assert.equal(signedIn.username, "site-owner");
+    assert.equal(ownerApp.locals.isAdminConfigured(), true);
+
+    const setupResponse = await ownerRequest("/api/setup", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-CSRF-Token": ownerCsrfToken, Origin: ownerBaseUrl },
+      body: JSON.stringify({ setupToken, username: "another-admin", password })
+    });
+    assert.equal(setupResponse.status, 403);
+  } finally {
+    await new Promise((resolve, reject) => ownerServer.close((error) => error ? reject(error) : resolve()));
+    ownerApp.locals.close();
+    await rm(ownerDataDir, { recursive: true, force: true });
+    await rm(ownerUploadDir, { recursive: true, force: true });
+  }
+});
+
 test("content validation rejects scriptable image paths", async () => {
   const { content } = await request("/api/content").then((response) => response.json());
   content.hero.portraitSrc = "javascript:alert(1)";
@@ -174,6 +289,16 @@ test("content validation rejects scriptable image paths", async () => {
   });
   assert.equal(response.status, 400);
   assert.match((await response.json()).error, /image URL/);
+
+  content.hero.portraitSrc = "images/profile/noel.jpeg";
+  content.projects.items[0].sourceUrl = "javascript:alert(1)";
+  const sourceResponse = await request("/api/content", {
+    method: "PUT",
+    headers: { "Content-Type": "application/json", "X-CSRF-Token": csrfToken, Origin: baseUrl },
+    body: JSON.stringify({ content })
+  });
+  assert.equal(sourceResponse.status, 400);
+  assert.match((await sourceResponse.json()).error, /HTTPS/);
 });
 
 test("existing CMS data is migrated without losing the admin or saved content", async () => {
@@ -183,6 +308,7 @@ test("existing CMS data is migrated without losing the admin or saved content", 
   const legacyContent = JSON.parse(await readFile(new URL("../data/default-content.json", import.meta.url), "utf8"));
   legacyContent.site.title = "Existing custom portfolio";
   delete legacyContent.visibility;
+  delete legacyContent.profile;
   for (const project of legacyContent.projects.items) delete project.linkLabel;
   database.exec(`
     CREATE TABLE admins (
@@ -223,6 +349,8 @@ test("existing CMS data is migrated without losing the admin or saved content", 
   const stored = JSON.parse(migratedDatabase.prepare("SELECT data_json FROM content WHERE id = 1").get().data_json);
   assert.equal(stored.site.title, "Existing custom portfolio");
   assert.equal(stored.visibility.gallery, true);
+  assert.deepEqual(stored.profile.education, []);
+  assert.deepEqual(stored.profile.experience, []);
   assert.equal(stored.projects.items[0].linkLabel, "View project");
   assert.equal(migratedDatabase.prepare("SELECT COUNT(*) AS count FROM sessions").get().count, 0);
   assert.equal(migratedDatabase.prepare("SELECT username FROM admins WHERE id = 1").get().username, "existing-admin");

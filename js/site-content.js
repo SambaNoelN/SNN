@@ -31,17 +31,40 @@ const renderProjects = (projects) => {
     article.append(makeElement("h3", "", project.title));
     article.append(makeElement("p", "", project.description));
 
+    const projectDetails = [
+      ["My contribution", project.contribution],
+      ["Outcome", project.outcome]
+    ].filter(([, value]) => value);
+    if (projectDetails.length) {
+      const details = makeElement("dl", "project-details");
+      details.append(...projectDetails.map(([label, value]) => {
+        const detail = makeElement("div", "project-detail");
+        detail.append(makeElement("dt", "", label), makeElement("dd", "", value));
+        return detail;
+      }));
+      article.append(details);
+    }
+
     const technologies = makeElement("ul", "project-tools");
     technologies.setAttribute("aria-label", "Built with");
     technologies.append(...project.technologies.map((technology) => makeElement("li", "", technology)));
     article.append(technologies);
 
-    if (project.link) {
+    if (project.link || project.sourceUrl) {
       const links = makeElement("div", "project-links");
-      const link = makeLink(project.link, `${project.linkLabel} `, "button project-button");
-      link.append(makeElement("span", "", "↗"));
-      link.lastElementChild.setAttribute("aria-hidden", "true");
-      links.append(link);
+      if (project.link) {
+        const link = makeLink(project.link, `${project.linkLabel} `, "button project-button");
+        link.dataset.trackEvent = "project_click";
+        link.append(makeElement("span", "", "↗"));
+        link.lastElementChild.setAttribute("aria-hidden", "true");
+        links.append(link);
+      }
+      if (project.sourceUrl) {
+        const source = makeLink(project.sourceUrl, "View source code ↗", "project-source");
+        source.setAttribute("aria-label", `View source code for ${project.title}`);
+        source.dataset.trackEvent = "project_click";
+        links.append(source);
+      }
       article.append(links);
     }
     return article;
@@ -70,6 +93,23 @@ const renderServices = (services) => {
     article.append(makeElement("h3", "", service.title), makeElement("p", "", service.description));
     return article;
   }));
+};
+
+const renderProfileFacts = (container, items, titleKey, organizationKey) => {
+  const visibleItems = items.filter((item) => Object.values(item).some((value) => value));
+  const list = container.querySelector(".profile-fact-list");
+  list.replaceChildren(...visibleItems.map((item) => {
+    const article = makeElement("article", "profile-fact");
+    const title = item[titleKey] || item[organizationKey];
+    if (title) article.append(makeElement("h4", "", title));
+    if (item[titleKey] && item[organizationKey]) {
+      article.append(makeElement("p", "profile-fact-organization", item[organizationKey]));
+    }
+    if (item.period) article.append(makeElement("p", "profile-fact-period", item.period));
+    if (item.detail) article.append(makeElement("p", "profile-fact-detail", item.detail));
+    return article;
+  }));
+  container.hidden = visibleItems.length === 0;
 };
 
 const renderMarquee = (items) => {
@@ -120,6 +160,21 @@ const renderContent = (content) => {
 
   const aboutParagraphs = document.querySelector("[data-about-paragraphs]");
   aboutParagraphs.replaceChildren(...content.about.paragraphs.map((text) => makeElement("p", "", text)));
+  const profileIntro = document.querySelector("[data-profile-intro]");
+  profileIntro.textContent = content.profile.intro;
+  profileIntro.hidden = !content.profile.intro;
+  renderProfileFacts(
+    document.querySelector("[data-profile-education]"),
+    content.profile.education,
+    "qualification",
+    "institution"
+  );
+  renderProfileFacts(
+    document.querySelector("[data-profile-experience]"),
+    content.profile.experience,
+    "role",
+    "organization"
+  );
   renderServices(content.services);
   renderProjects(content.projects);
   renderGallery(content.gallery);
@@ -135,6 +190,11 @@ const renderContent = (content) => {
   emailContact.hidden = !content.contact.email;
   if (content.contact.email) {
     emailContact.append(makeLink(`mailto:${content.contact.email}`, content.contact.email));
+  }
+  const contactForm = document.querySelector(".contact-form");
+  contactForm.dataset.contactEmail = content.contact.email;
+  if (content.contact.email) {
+    contactForm.querySelector(".form-note").textContent = "Submitting opens your email app so you can review and send the message.";
   }
 
   const socials = document.querySelector("[data-socials]");

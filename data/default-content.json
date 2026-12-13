@@ -42,6 +42,11 @@
       "This site is one example of that work. I’m continuing to develop my portfolio and add more projects as they’re ready to share."
     ]
   },
+  "profile": {
+    "intro": "Web developer building clear, responsive websites with HTML, CSS, JavaScript, and Bootstrap.",
+    "education": [],
+    "experience": []
+  },
   "services": {
     "label": "What I can help with",
     "items": [
@@ -70,9 +75,12 @@
         "description": "A web app that calculates credit values and GPA automatically while generating report cards.",
         "image": "images/projects/cardgenenetor.png",
         "alt": "Report Card Generator preview",
+        "contribution": "",
+        "outcome": "",
         "technologies": ["HTML", "CSS", "JavaScript", "Bootstrap"],
         "linkLabel": "View project",
-        "link": "https://reportcardgenerator.netlify.app/"
+        "link": "https://reportcardgenerator.netlify.app/",
+        "sourceUrl": ""
       },
       {
         "category": "Personal website",
@@ -80,9 +88,12 @@
         "description": "A responsive portfolio with an introduction, photo gallery, and contact section.",
         "image": "images/projects/project1.png",
         "alt": "Samba Noel portfolio website preview",
+        "contribution": "",
+        "outcome": "",
         "technologies": ["HTML", "CSS", "JavaScript", "Bootstrap"],
         "linkLabel": "View project",
-        "link": ""
+        "link": "",
+        "sourceUrl": ""
       }
     ]
   },
@@ -122,7 +133,7 @@
     "emailLabel": "Email address",
     "messageLabel": "What’s on your mind?",
     "submitLabel": "Check my message",
-    "formNote": "Your details look good. This demo does not send or store your message.",
+    "formNote": "This preview does not send or store your message. Add a public email in Admin to enable the email draft.",
     "socialLinks": []
   },
   "footer": {

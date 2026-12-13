@@ -35,6 +35,8 @@ Content is saved in SQLite and appears on the public site after saving. When a p
 
 The Admin overview includes daily aggregate homepage views and CV/project link clicks. It excludes authenticated admin visits and common crawlers, stores no visitor identifiers, and does not report unique people. Counts begin after analytics is enabled; earlier visits are not available.
 
+Visitors see a brief welcome card when they first open the portfolio in a tab. After five minutes of visible browsing, a dismissible rating and optional comment card appears. Submissions are rate-limited and saved anonymously in SQLite for review under **Admin → Overview**; names, email addresses, and visitor identifiers are not collected. The comment field is limited to 500 characters, and visitors are asked not to include personal details.
+
 ## Deploying to a custom host
 
 Run the app with `npm start` on Node.js 22.13 or newer. The app serves the portfolio, CMS, and API from one origin. Configure:

@@ -1,12 +1,21 @@
 <!doctype html>
 <html lang="en" data-theme="light">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Samba Noel is a web developer creating clear, responsive websites with HTML, CSS, JavaScript, and Bootstrap." data-site-description>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Samba Noel is a web developer creating clear, responsive websites with HTML, CSS, JavaScript, and Bootstrap."
+      data-site-description
+    />
     <title>Samba | Web Developer</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
     <script src="js/main.js" defer></script>
     <script src="js/site-content.js" defer></script>
   </head>
@@ -15,25 +24,62 @@
 
     <header class="site-header">
       <nav class="container nav-wrap" aria-label="Main navigation">
-        <a class="wordmark" href="#home"><span class="wordmark-name" data-site-brand>Samba Noel N</span><span>.</span></a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+        <a class="wordmark" href="#home"
+          ><span class="wordmark-name" data-site-brand>Samba Noel N</span
+          ><span>.</span></a
+        >
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-links"
+        >
+          Menu
+        </button>
         <div class="nav-links" id="nav-links">
           <a href="#about" data-nav="about" data-section-link="about">About</a>
           <a href="#work" data-nav="work" data-section-link="projects">Work</a>
-          <a href="#gallery" data-nav="gallery" data-section-link="gallery">Gallery</a>
+          <a href="#gallery" data-nav="gallery" data-section-link="gallery"
+            >Gallery</a
+          >
           <a href="#tools" data-nav="tools" data-section-link="tools">Tools</a>
-          <a href="#contact" data-nav="contact" data-section-link="contact">Contact</a>
-          <button class="profile-toggle" type="button" aria-expanded="false" aria-controls="profile-panel">Profile</button>
-          <button class="theme-toggle" type="button" aria-label="Switch to dark theme">Dark mode</button>
-          <a class="admin-login-button" href="/admin" data-nav="admin">Admin login</a>
+          <a href="#contact" data-nav="contact" data-section-link="contact"
+            >Contact</a
+          >
+          <button
+            class="profile-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="profile-panel"
+          >
+            Profile
+          </button>
+          <button
+            class="theme-toggle"
+            type="button"
+            aria-label="Switch to dark theme"
+          >
+            Dark mode
+          </button>
+          <a class="admin-login-button" href="/admin" data-nav="admin"
+            >Admin login</a
+          >
         </div>
       </nav>
-      <section class="profile-panel" id="profile-panel" aria-labelledby="profile-panel-title" hidden>
+      <section
+        class="profile-panel"
+        id="profile-panel"
+        aria-labelledby="profile-panel-title"
+        hidden
+      >
         <div class="container profile-panel-inner">
           <div class="profile-panel-intro">
             <p class="eyebrow">A little more about me</p>
             <h2 id="profile-panel-title">Background</h2>
-            <p data-profile-intro>Web developer building clear, responsive websites with HTML, CSS, JavaScript, and Bootstrap.</p>
+            <p data-profile-intro>
+              Web developer building clear, responsive websites with HTML, CSS,
+              JavaScript, and Bootstrap.
+            </p>
           </div>
           <div class="profile-facts" data-profile-education hidden>
             <h3>Education</h3>
@@ -43,7 +89,13 @@
             <h3>Work experience</h3>
             <div class="profile-fact-list" data-profile-experience-items></div>
           </div>
-          <button class="profile-close" type="button" aria-label="Close profile details">Close</button>
+          <button
+            class="profile-close"
+            type="button"
+            aria-label="Close profile details"
+          >
+            Close
+          </button>
         </div>
       </section>
     </header>
@@ -51,142 +103,424 @@
     <main id="main">
       <section class="hero container" id="home" data-public-section="hero">
         <div class="hero-copy">
-          <p class="eyebrow" data-content="hero.eyebrow">Hello, I’m Samba Noel</p>
-          <h1 data-content="hero.title">I build websites that feel simple to use.</h1>
-          <p class="intro" data-content="hero.intro">I’m a web developer working with HTML, CSS, JavaScript, and Bootstrap. I enjoy taking an idea and shaping it into a clear, responsive website.</p>
+          <p class="eyebrow" data-content="hero.eyebrow">
+            Hello, I’m Samba Noel
+          </p>
+          <h1 data-content="hero.title">
+            I build websites that feel simple to use.
+          </h1>
+          <p class="intro" data-content="hero.intro">
+            I’m a web developer working with HTML, CSS, JavaScript, and
+            Bootstrap. I enjoy taking an idea and shaping it into a clear,
+            responsive website.
+          </p>
           <div class="hero-actions">
-            <a class="button" href="#work" data-hero-cta><span data-content="hero.cta">See what I’ve made</span> <span aria-hidden="true">↓</span></a>
-            <a class="button button-secondary" href="documents/samba-noel-cv.pdf" download="Samba-Noel-CV.pdf" data-hero-cv data-track-event="cv_download"><span data-content="hero.cvLabel">Download my CV</span> <span aria-hidden="true">↓</span></a>
+            <a class="button" href="#work" data-hero-cta
+              ><span data-content="hero.cta">See what I’ve made</span>
+              <span aria-hidden="true">↓</span></a
+            >
+            <a
+              class="button button-secondary"
+              href="documents/samba-noel-cv.pdf"
+              download="Samba-Noel-CV.pdf"
+              data-hero-cv
+              data-track-event="cv_download"
+              ><span data-content="hero.cvLabel">Download my CV</span>
+              <span aria-hidden="true">↓</span></a
+            >
           </div>
         </div>
         <div class="profile-column">
           <div class="portrait">
-            <img src="images/profile/noel.jpeg" alt="Portrait of Samba Noel" data-hero-image>
+            <img
+              src="images/profile/noel.jpeg"
+              alt="Portrait of Samba Noel"
+              data-hero-image
+            />
           </div>
         </div>
       </section>
 
       <section class="section container" id="about" data-public-section="about">
-        <div class="section-label"><span>01</span> <span data-content="about.label">A little about me</span></div>
+        <div class="section-label">
+          <span>01</span>
+          <span data-content="about.label">A little about me</span>
+        </div>
         <div class="about-copy">
-          <h2 data-content="about.title">I like making the web easier to use.</h2>
+          <h2 data-content="about.title">
+            I like making the web easier to use.
+          </h2>
           <div data-about-paragraphs>
-            <p>I’m Samba, a web developer. I build responsive websites with HTML, CSS, JavaScript, and Bootstrap, paying attention to the details that make a page clear and comfortable to use.</p>
-            <p>This site is one example of that work. I’m continuing to develop my portfolio and add more projects as they’re ready to share.</p>
+            <p>
+              I’m Samba, a web developer. I build responsive websites with HTML,
+              CSS, JavaScript, and Bootstrap, paying attention to the details
+              that make a page clear and comfortable to use.
+            </p>
+            <p>
+              This site is one example of that work. I’m continuing to develop
+              my portfolio and add more projects as they’re ready to share.
+            </p>
           </div>
         </div>
       </section>
 
-      <section class="section section-tint" id="what-i-do" data-public-section="services">
+      <section
+        class="section section-tint"
+        id="what-i-do"
+        data-public-section="services"
+      >
         <div class="container">
-          <div class="section-label"><span>02</span> <span data-content="services.label">What I can help with</span></div>
+          <div class="section-label">
+            <span>02</span>
+            <span data-content="services.label">What I can help with</span>
+          </div>
           <div class="services" data-services>
-            <article><h3>Website development</h3><p>Building responsive pages with semantic HTML, modern CSS, and JavaScript.</p></article>
-            <article><h3>Responsive layouts</h3><p>Making websites comfortable to use on phones, tablets, and larger screens.</p></article>
-            <article><h3>Website improvements</h3><p>Refining page structure, styling, and small interactive details.</p></article>
+            <article>
+              <h3>Website development</h3>
+              <p>
+                Building responsive pages with semantic HTML, modern CSS, and
+                JavaScript.
+              </p>
+            </article>
+            <article>
+              <h3>Responsive layouts</h3>
+              <p>
+                Making websites comfortable to use on phones, tablets, and
+                larger screens.
+              </p>
+            </article>
+            <article>
+              <h3>Website improvements</h3>
+              <p>
+                Refining page structure, styling, and small interactive details.
+              </p>
+            </article>
           </div>
         </div>
       </section>
 
-      <section class="section container" id="work" data-public-section="projects">
-        <div class="section-label"><span>03</span> <span data-content="projects.label">Selected projects</span></div>
+      <section
+        class="section container"
+        id="work"
+        data-public-section="projects"
+      >
+        <div class="section-label">
+          <span>03</span>
+          <span data-content="projects.label">Selected projects</span>
+        </div>
         <div class="section-intro">
           <h2 data-content="projects.title">My recent work</h2>
-          <p data-content="projects.intro">Projects I built to sharpen my frontend design, layout, and interactive problem-solving skills.</p>
+          <p data-content="projects.intro">
+            Projects I built to sharpen my frontend design, layout, and
+            interactive problem-solving skills.
+          </p>
         </div>
         <div class="projects" data-projects>
           <article class="project project--featured">
-            <div class="project-image portfolio-image"><img src="images/projects/cardgenenetor.png" alt="Report Card Generator preview"></div>
+            <div class="project-image portfolio-image">
+              <img
+                src="images/projects/cardgenenetor.png"
+                alt="Report Card Generator preview"
+              />
+            </div>
             <p class="project-kind">Web app</p>
             <h3>Report Card Generator</h3>
-            <p>A web app that calculates credit values and GPA automatically while generating report cards.</p>
+            <p>
+              A web app that calculates credit values and GPA automatically
+              while generating report cards.
+            </p>
             <ul class="project-tools" aria-label="Built with">
-              <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Bootstrap</li>
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+              <li>Bootstrap</li>
             </ul>
             <div class="project-links">
-              <a class="button project-button" href="https://reportcardgenerator.netlify.app/" target="_blank" rel="noopener noreferrer">View project <span aria-hidden="true">↗</span></a>
+              <a
+                class="button project-button"
+                href="https://reportcardgenerator.netlify.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >View project <span aria-hidden="true">↗</span></a
+              >
             </div>
           </article>
 
           <article class="project">
-            <div class="project-image portfolio-image"><img src="images/projects/project1.png" alt="Samba Noel portfolio website preview"></div>
+            <div class="project-image portfolio-image">
+              <img
+                src="images/projects/project1.png"
+                alt="Samba Noel portfolio website preview"
+              />
+            </div>
             <p class="project-kind">Personal website</p>
             <h3>Samba Noel — Portfolio</h3>
-            <p>A responsive portfolio with an introduction, photo gallery, and contact section.</p>
+            <p>
+              A responsive portfolio with an introduction, photo gallery, and
+              contact section.
+            </p>
             <ul class="project-tools" aria-label="Built with">
-              <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Bootstrap</li>
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+              <li>Bootstrap</li>
             </ul>
           </article>
         </div>
       </section>
 
-      <div class="marquee" aria-label="Web development tools and focus areas" data-marquee data-public-section="marquee">
+      <div
+        class="marquee"
+        aria-label="Web development tools and focus areas"
+        data-marquee
+        data-public-section="marquee"
+      >
         <div class="marquee-track" aria-hidden="true" data-marquee-track>
           <div class="marquee-group">
-            <span>HTML</span><i>✳</i><span>CSS</span><i>✳</i><span>JavaScript</span><i>✳</i><span>Bootstrap</span><i>✳</i><span>Responsive design</span><i>✳</i><span>Thoughtful details</span><i>✳</i>
+            <span>HTML</span><i>✳</i><span>CSS</span><i>✳</i
+            ><span>JavaScript</span><i>✳</i><span>Bootstrap</span><i>✳</i
+            ><span>Responsive design</span><i>✳</i
+            ><span>Thoughtful details</span><i>✳</i>
           </div>
           <div class="marquee-group">
-            <span>HTML</span><i>✳</i><span>CSS</span><i>✳</i><span>JavaScript</span><i>✳</i><span>Bootstrap</span><i>✳</i><span>Responsive design</span><i>✳</i><span>Thoughtful details</span><i>✳</i>
+            <span>HTML</span><i>✳</i><span>CSS</span><i>✳</i
+            ><span>JavaScript</span><i>✳</i><span>Bootstrap</span><i>✳</i
+            ><span>Responsive design</span><i>✳</i
+            ><span>Thoughtful details</span><i>✳</i>
           </div>
         </div>
       </div>
 
-      <section class="section section-tint" id="gallery" data-public-section="gallery">
+      <section
+        class="section section-tint"
+        id="gallery"
+        data-public-section="gallery"
+      >
         <div class="container">
-          <div class="section-label"><span>04</span> <span data-content="gallery.label">Gallery</span></div>
+          <div class="section-label">
+            <span>04</span> <span data-content="gallery.label">Gallery</span>
+          </div>
           <div class="section-intro">
             <h2 data-content="gallery.title">Photos &amp; moments</h2>
-            <p data-content="gallery.intro">A few glimpses of me and the work I do.</p>
+            <p data-content="gallery.intro">
+              A few glimpses of me and the work I do.
+            </p>
           </div>
           <div class="gallery-grid" data-gallery>
             <figure class="gallery-item">
-              <img src="images/gallery/noel1.jpg" alt="Portrait of Samba Noel outdoors">
-              <figcaption><span>Personal moments</span><strong>Free time</strong></figcaption>
+              <img
+                src="images/gallery/noel1.jpg"
+                alt="Portrait of Samba Noel outdoors"
+              />
+              <figcaption>
+                <span>Personal moments</span><strong>Free time</strong>
+              </figcaption>
             </figure>
             <figure class="gallery-item">
-              <img src="images/gallery/work.jpeg" alt="Laptop and workspace setup">
-              <figcaption><span>Work setup</span><strong>Creative process</strong></figcaption>
+              <img
+                src="images/gallery/work.jpeg"
+                alt="Laptop and workspace setup"
+              />
+              <figcaption>
+                <span>Work setup</span><strong>Creative process</strong>
+              </figcaption>
             </figure>
           </div>
         </div>
       </section>
 
       <section class="section container" id="tools" data-public-section="tools">
-        <div class="section-label"><span>05</span> <span data-content="tools.label">Tools</span></div>
+        <div class="section-label">
+          <span>05</span> <span data-content="tools.label">Tools</span>
+        </div>
         <div class="tools-copy">
           <h2 data-content="tools.title">What I used to build this site</h2>
           <p data-tools>HTML · CSS · JavaScript · Bootstrap</p>
         </div>
       </section>
 
-      <section class="contact-section" id="contact" data-public-section="contact">
+      <section
+        class="contact-section"
+        id="contact"
+        data-public-section="contact"
+      >
         <div class="container contact-inner">
           <div>
-            <div class="section-label"><span>06</span> <span data-content="contact.label">Say hello</span></div>
+            <div class="section-label">
+              <span>06</span>
+              <span data-content="contact.label">Say hello</span>
+            </div>
             <h2 data-content="contact.title">Have something in mind?</h2>
-            <p data-content="contact.intro">Use the form to write a note about a website or project.</p>
+            <p data-content="contact.intro">
+              Use the form to write a note about a website or project.
+            </p>
             <p class="contact-email" data-contact-email hidden></p>
             <div class="socials" data-socials></div>
           </div>
           <form class="contact-form">
             <label for="name" data-content="contact.nameLabel">Your name</label>
-            <input id="name" name="name" autocomplete="name" required>
-            <label for="email" data-content="contact.emailLabel">Email address</label>
-            <input id="email" name="email" type="email" autocomplete="email" required>
-            <label for="message" data-content="contact.messageLabel">What’s on your mind?</label>
-            <textarea id="message" name="message" rows="4" required minlength="10"></textarea>
-            <button class="button" type="submit" data-content="contact.submitLabel">Check my message</button>
-            <p class="form-note" role="status" data-content="contact.formNote">This preview does not send or store your message. Add a public email in Admin to enable the email draft.</p>
+            <input id="name" name="name" autocomplete="name" required />
+            <label for="email" data-content="contact.emailLabel"
+              >Email address</label
+            >
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              required
+            />
+            <label for="message" data-content="contact.messageLabel"
+              >What’s on your mind?</label
+            >
+            <textarea
+              id="message"
+              name="message"
+              rows="4"
+              required
+              minlength="10"
+            ></textarea>
+            <button
+              class="button"
+              type="submit"
+              data-content="contact.submitLabel"
+            >
+              Check my message
+            </button>
+            <p class="form-note" role="status" data-content="contact.formNote">
+              This preview does not send or store your message. Add a public
+              email in Admin to enable the email draft.
+            </p>
           </form>
         </div>
       </section>
     </main>
 
     <footer class="container footer">
-      <a class="wordmark" href="#home"><span class="wordmark-name" data-site-footer-brand>Samba Noel</span><span>.</span></a>
-      <p><span data-site-footer-initials>S.N.N</span>© <span id="year"></span></p>
-      <a class="footer-cv" href="documents/samba-noel-cv.pdf" download="Samba-Noel-CV.pdf" data-footer-cv data-content="footer.cvLabel" data-track-event="cv_download">Download CV ↓</a>
-      <a href="#home" data-footer-top data-content="footer.backToTop">Back to top ↑</a>
+      <a class="wordmark" href="#home"
+        ><span class="wordmark-name" data-site-footer-brand>Samba Noel</span
+        ><span>.</span></a
+      >
+      <p>
+        <span data-site-footer-initials>S.N.N</span>© <span id="year"></span>
+      </p>
+      <a
+        class="footer-cv"
+        href="documents/samba-noel-cv.pdf"
+        download="Samba-Noel-CV.pdf"
+        data-footer-cv
+        data-content="footer.cvLabel"
+        data-track-event="cv_download"
+        >Download CV ↓</a
+      >
+      <a href="#home" data-footer-top data-content="footer.backToTop"
+        >Back to top ↑</a
+      >
     </footer>
+
+    <aside
+      class="visitor-card visitor-card--welcome"
+      id="welcome-card"
+      aria-labelledby="welcome-card-title"
+      role="status"
+      hidden
+    >
+      <button
+        class="visitor-card-close"
+        type="button"
+        aria-label="Dismiss welcome message"
+      >
+        ×
+      </button>
+      <p class="visitor-card-eyebrow">
+        <span aria-hidden="true">✦</span> A note from Samba
+      </p>
+      <h2 id="welcome-card-title">Welcome — I’m glad you’re here.</h2>
+      <p>
+        Thanks for stopping by. Take a look around, and feel free to get in
+        touch if something catches your eye.
+      </p>
+      <div class="visitor-card-progress" aria-hidden="true"></div>
+    </aside>
+
+    <aside
+      class="visitor-card visitor-card--feedback"
+      id="feedback-card"
+      aria-labelledby="feedback-card-title"
+      role="region"
+      aria-label="Portfolio feedback"
+      aria-live="polite"
+      hidden
+    >
+      <button
+        class="visitor-card-close"
+        type="button"
+        aria-label="Dismiss feedback request"
+      >
+        ×
+      </button>
+      <p class="visitor-card-eyebrow">
+        <span aria-hidden="true">✦</span> A quick question
+      </p>
+      <h2 id="feedback-card-title">How was your visit?</h2>
+      <p class="visitor-card-intro">
+        Your feedback helps me make this portfolio better.
+      </p>
+      <form id="visitor-feedback-form" class="visitor-feedback-form">
+        <fieldset class="feedback-rating-field">
+          <legend>How would you rate your experience?</legend>
+          <div class="feedback-rating">
+            <label class="feedback-rating-option">
+              <input type="radio" name="rating" value="1" required />
+              <span class="feedback-star" aria-hidden="true">★</span>
+              <span class="visually-hidden">1 star</span>
+            </label>
+            <label class="feedback-rating-option">
+              <input type="radio" name="rating" value="2" required />
+              <span class="feedback-star" aria-hidden="true">★</span>
+              <span class="visually-hidden">2 stars</span>
+            </label>
+            <label class="feedback-rating-option">
+              <input type="radio" name="rating" value="3" required />
+              <span class="feedback-star" aria-hidden="true">★</span>
+              <span class="visually-hidden">3 stars</span>
+            </label>
+            <label class="feedback-rating-option">
+              <input type="radio" name="rating" value="4" required />
+              <span class="feedback-star" aria-hidden="true">★</span>
+              <span class="visually-hidden">4 stars</span>
+            </label>
+            <label class="feedback-rating-option">
+              <input type="radio" name="rating" value="5" required />
+              <span class="feedback-star" aria-hidden="true">★</span>
+              <span class="visually-hidden">5 stars</span>
+            </label>
+          </div>
+        </fieldset>
+        <label class="feedback-comment-label" for="visitor-feedback-comment"
+          >Anything I could improve? <span>Optional</span></label
+        >
+        <textarea
+          id="visitor-feedback-comment"
+          name="comment"
+          rows="3"
+          maxlength="500"
+          placeholder="Share a quick thought…"
+        ></textarea>
+        <p class="feedback-privacy-note">
+          Your rating and note are saved anonymously for review. Please don’t
+          include personal details.
+        </p>
+        <button class="visitor-feedback-submit" type="submit">
+          Send feedback <span aria-hidden="true">→</span>
+        </button>
+        <p
+          class="visitor-feedback-status"
+          id="visitor-feedback-status"
+          role="status"
+          aria-live="polite"
+        ></p>
+      </form>
+    </aside>
   </body>
 </html>

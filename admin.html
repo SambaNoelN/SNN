@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
     <title>Admin — Samba Noel</title>
-    <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="assets/css/admin.css">
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/admin.css" />
     <script src="js/admin.js" defer></script>
   </head>
   <body class="admin-body">
@@ -16,24 +16,64 @@
         <div class="auth-icon" aria-hidden="true">SN</div>
         <p class="admin-eyebrow">PORTFOLIO STUDIO</p>
         <h1 id="auth-title">Welcome back.</h1>
-        <p class="auth-description" id="auth-description">Sign in to manage your portfolio.</p>
+        <p class="auth-description" id="auth-description">
+          Sign in to manage your portfolio.
+        </p>
         <p class="admin-alert" id="auth-alert" role="alert" hidden></p>
         <form id="login-form" class="admin-form" hidden>
           <label for="login-username">Username</label>
-          <input id="login-username" name="username" autocomplete="username" required>
+          <input
+            id="login-username"
+            name="username"
+            autocomplete="username"
+            required
+          />
           <label for="login-password">Password</label>
-          <input id="login-password" name="password" type="password" autocomplete="current-password" required>
-          <button class="admin-primary-button" type="submit">Sign in <span aria-hidden="true">→</span></button>
+          <input
+            id="login-password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+          />
+          <button class="admin-primary-button" type="submit">
+            Sign in <span aria-hidden="true">→</span>
+          </button>
         </form>
         <form id="setup-form" class="admin-form" hidden>
           <label for="setup-token">One-time setup token</label>
-          <input id="setup-token" name="setupToken" type="password" autocomplete="off" required>
+          <input
+            id="setup-token"
+            name="setupToken"
+            type="password"
+            autocomplete="off"
+            required
+          />
           <label for="setup-username">Admin username</label>
-          <input id="setup-username" name="username" autocomplete="username" minlength="3" maxlength="64" required>
+          <input
+            id="setup-username"
+            name="username"
+            autocomplete="username"
+            minlength="3"
+            maxlength="64"
+            required
+          />
           <label for="setup-password">Create a password</label>
-          <input id="setup-password" name="password" type="password" autocomplete="new-password" minlength="12" required>
-          <p class="field-hint">Use at least 12 characters. This account can edit all public portfolio content.</p>
-          <button class="admin-primary-button" type="submit">Create admin account <span aria-hidden="true">→</span></button>
+          <input
+            id="setup-password"
+            name="password"
+            type="password"
+            autocomplete="new-password"
+            minlength="12"
+            required
+          />
+          <p class="field-hint">
+            Use at least 12 characters. This account can edit all public
+            portfolio content.
+          </p>
+          <button class="admin-primary-button" type="submit">
+            Create admin account <span aria-hidden="true">→</span>
+          </button>
         </form>
         <a class="auth-back-link" href="index.html">← Back to portfolio</a>
       </section>
@@ -45,32 +85,82 @@
         <a class="admin-wordmark" href="/">Samba Noel<span>.</span></a>
         <div class="workspace-label">WORKSPACE</div>
         <nav class="admin-nav" aria-label="CMS sections">
-          <button type="button" class="admin-nav-item is-active" data-page="overview"><span aria-hidden="true">◫</span> Overview</button>
+          <button
+            type="button"
+            class="admin-nav-item is-active"
+            data-page="overview"
+          >
+            <span aria-hidden="true">◫</span> Overview
+          </button>
           <p class="nav-group-label">EDIT YOUR SITE</p>
-          <button type="button" class="admin-nav-item" data-page="site"><span aria-hidden="true">◌</span> Site &amp; navigation</button>
-          <button type="button" class="admin-nav-item" data-page="home"><span aria-hidden="true">⌂</span> Home &amp; about</button>
-          <button type="button" class="admin-nav-item" data-page="services"><span aria-hidden="true">✳</span> Services</button>
-          <button type="button" class="admin-nav-item" data-page="projects"><span aria-hidden="true">▧</span> Projects</button>
-          <button type="button" class="admin-nav-item" data-page="gallery"><span aria-hidden="true">▤</span> Gallery</button>
-          <button type="button" class="admin-nav-item" data-page="skills"><span aria-hidden="true">✦</span> Skills &amp; tools</button>
-          <button type="button" class="admin-nav-item" data-page="contact"><span aria-hidden="true">↗</span> Contact &amp; footer</button>
-          <button type="button" class="admin-nav-item" data-page="visibility"><span aria-hidden="true">◉</span> Page sections</button>
+          <button type="button" class="admin-nav-item" data-page="site">
+            <span aria-hidden="true">◌</span> Site &amp; navigation
+          </button>
+          <button type="button" class="admin-nav-item" data-page="home">
+            <span aria-hidden="true">⌂</span> Home &amp; about
+          </button>
+          <button type="button" class="admin-nav-item" data-page="services">
+            <span aria-hidden="true">✳</span> Services
+          </button>
+          <button type="button" class="admin-nav-item" data-page="projects">
+            <span aria-hidden="true">▧</span> Projects
+          </button>
+          <button type="button" class="admin-nav-item" data-page="gallery">
+            <span aria-hidden="true">▤</span> Gallery
+          </button>
+          <button type="button" class="admin-nav-item" data-page="skills">
+            <span aria-hidden="true">✦</span> Skills &amp; tools
+          </button>
+          <button type="button" class="admin-nav-item" data-page="contact">
+            <span aria-hidden="true">↗</span> Contact &amp; footer
+          </button>
+          <button type="button" class="admin-nav-item" data-page="visibility">
+            <span aria-hidden="true">◉</span> Page sections
+          </button>
           <p class="nav-group-label">ACCOUNT</p>
-          <button type="button" class="admin-nav-item" data-page="account"><span aria-hidden="true">⚙</span> Password</button>
+          <button type="button" class="admin-nav-item" data-page="account">
+            <span aria-hidden="true">⚙</span> Password
+          </button>
         </nav>
         <div class="sidebar-bottom">
-          <div class="profile-chip"><span class="profile-avatar">SN</span><span><strong id="admin-username">Admin</strong><small>Portfolio owner</small></span></div>
-          <button class="sign-out-button" type="button" id="logout-button">Sign out</button>
+          <div class="profile-chip">
+            <span class="profile-avatar">SN</span
+            ><span
+              ><strong id="admin-username">Admin</strong
+              ><small>Portfolio owner</small></span
+            >
+          </div>
+          <button class="sign-out-button" type="button" id="logout-button">
+            Sign out
+          </button>
         </div>
       </aside>
 
       <div class="admin-main">
         <header class="admin-topbar">
-          <div class="breadcrumbs">Portfolio <span>/</span> <strong id="breadcrumb-current">Overview</strong></div>
+          <div class="breadcrumbs">
+            Portfolio <span>/</span>
+            <strong id="breadcrumb-current">Overview</strong>
+          </div>
           <div class="topbar-actions">
-            <span class="save-status" id="save-status" role="status">All changes saved</span>
-            <a class="preview-button" href="/" target="_blank" rel="noopener noreferrer">Preview site <span aria-hidden="true">↗</span></a>
-            <button class="admin-primary-button save-button" type="button" id="save-button" hidden>Save changes</button>
+            <span class="save-status" id="save-status" role="status"
+              >All changes saved</span
+            >
+            <a
+              class="preview-button"
+              href="/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Preview site <span aria-hidden="true">↗</span></a
+            >
+            <button
+              class="admin-primary-button save-button"
+              type="button"
+              id="save-button"
+              hidden
+            >
+              Save changes
+            </button>
           </div>
         </header>
         <main class="editor-main" id="editor-main" tabindex="-1"></main>

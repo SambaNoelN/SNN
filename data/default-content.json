@@ -1,0 +1,132 @@
+{
+  "site": {
+    "title": "Samba Noel — Web Developer",
+    "description": "Samba Noel is a web developer creating clear, responsive websites with HTML, CSS, JavaScript, and Bootstrap.",
+    "brand": "Samba Noel N",
+    "footerBrand": "Samba Noel",
+    "footerInitials": "S.N.N"
+  },
+  "visibility": {
+    "hero": true,
+    "about": true,
+    "services": true,
+    "projects": true,
+    "marquee": true,
+    "gallery": true,
+    "tools": true,
+    "contact": true
+  },
+  "navigation": {
+    "about": "About",
+    "work": "Work",
+    "gallery": "Gallery",
+    "tools": "Tools",
+    "contact": "Contact",
+    "admin": "Admin login"
+  },
+  "hero": {
+    "eyebrow": "Hello, I’m Samba Noel",
+    "title": "I build websites that feel simple to use.",
+    "intro": "I’m a web developer working with HTML, CSS, JavaScript, and Bootstrap. I enjoy taking an idea and shaping it into a clear, responsive website.",
+    "cta": "See what I’ve made",
+    "portraitSrc": "images/profile/noel.jpeg",
+    "portraitAlt": "Portrait of Samba Noel",
+    "cvLabel": "Download my CV",
+    "cvUrl": "documents/samba-noel-cv.pdf"
+  },
+  "about": {
+    "label": "A little about me",
+    "title": "I like making the web easier to use.",
+    "paragraphs": [
+      "I’m Samba, a web developer. I build responsive websites with HTML, CSS, JavaScript, and Bootstrap, paying attention to the details that make a page clear and comfortable to use.",
+      "This site is one example of that work. I’m continuing to develop my portfolio and add more projects as they’re ready to share."
+    ]
+  },
+  "services": {
+    "label": "What I can help with",
+    "items": [
+      {
+        "title": "Website development",
+        "description": "Building responsive pages with semantic HTML, modern CSS, and JavaScript."
+      },
+      {
+        "title": "Responsive layouts",
+        "description": "Making websites comfortable to use on phones, tablets, and larger screens."
+      },
+      {
+        "title": "Website improvements",
+        "description": "Refining page structure, styling, and small interactive details."
+      }
+    ]
+  },
+  "projects": {
+    "label": "Selected projects",
+    "title": "My recent work",
+    "intro": "Projects I built to sharpen my frontend design, layout, and interactive problem-solving skills.",
+    "items": [
+      {
+        "category": "Web app",
+        "title": "Report Card Generator",
+        "description": "A web app that calculates credit values and GPA automatically while generating report cards.",
+        "image": "images/projects/cardgenenetor.png",
+        "alt": "Report Card Generator preview",
+        "technologies": ["HTML", "CSS", "JavaScript", "Bootstrap"],
+        "linkLabel": "View project",
+        "link": "https://reportcardgenerator.netlify.app/"
+      },
+      {
+        "category": "Personal website",
+        "title": "Samba Noel — Portfolio",
+        "description": "A responsive portfolio with an introduction, photo gallery, and contact section.",
+        "image": "images/projects/project1.png",
+        "alt": "Samba Noel portfolio website preview",
+        "technologies": ["HTML", "CSS", "JavaScript", "Bootstrap"],
+        "linkLabel": "View project",
+        "link": ""
+      }
+    ]
+  },
+  "gallery": {
+    "label": "Gallery",
+    "title": "Photos & moments",
+    "intro": "A few glimpses of me and the work I do.",
+    "items": [
+      {
+        "category": "Personal moments",
+        "title": "Free time",
+        "image": "images/gallery/noel1.jpg",
+        "alt": "Portrait of Samba Noel outdoors"
+      },
+      {
+        "category": "Work setup",
+        "title": "Creative process",
+        "image": "images/gallery/work.jpeg",
+        "alt": "Laptop and workspace setup"
+      }
+    ]
+  },
+  "marquee": {
+    "items": ["HTML", "CSS", "JavaScript", "Bootstrap", "Responsive design", "Thoughtful details"]
+  },
+  "tools": {
+    "label": "Tools",
+    "title": "What I used to build this site",
+    "items": ["HTML", "CSS", "JavaScript", "Bootstrap"]
+  },
+  "contact": {
+    "label": "Say hello",
+    "title": "Have something in mind?",
+    "intro": "Use the form to write a note about a website or project.",
+    "email": "",
+    "nameLabel": "Your name",
+    "emailLabel": "Email address",
+    "messageLabel": "What’s on your mind?",
+    "submitLabel": "Check my message",
+    "formNote": "Your details look good. This demo does not send or store your message.",
+    "socialLinks": []
+  },
+  "footer": {
+    "cvLabel": "Download CV ↓",
+    "backToTop": "Back to top ↑"
+  }
+}

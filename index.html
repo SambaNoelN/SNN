@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Samba Noel is a web developer creating clear, responsive websites with HTML, CSS, JavaScript, and Bootstrap." data-site-description>
+    <title>Samba | Web Developer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="js/main.js" defer></script>
+    <script src="js/site-content.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <nav class="container nav-wrap" aria-label="Main navigation">
+        <a class="wordmark" href="#home"><span class="wordmark-name" data-site-brand>Samba Noel N</span><span>.</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+        <div class="nav-links" id="nav-links">
+          <a href="#about" data-nav="about" data-section-link="about">About</a>
+          <a href="#work" data-nav="work" data-section-link="projects">Work</a>
+          <a href="#gallery" data-nav="gallery" data-section-link="gallery">Gallery</a>
+          <a href="#tools" data-nav="tools" data-section-link="tools">Tools</a>
+          <a href="#contact" data-nav="contact" data-section-link="contact">Contact</a>
+          <button class="theme-toggle" type="button" aria-label="Switch to dark theme">Dark mode</button>
+          <a class="admin-login-button" href="/admin" data-nav="admin">Admin login</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero container" id="home" data-public-section="hero">
+        <div class="hero-copy">
+          <p class="eyebrow" data-content="hero.eyebrow">Hello, I’m Samba Noel</p>
+          <h1 data-content="hero.title">I build websites that feel simple to use.</h1>
+          <p class="intro" data-content="hero.intro">I’m a web developer working with HTML, CSS, JavaScript, and Bootstrap. I enjoy taking an idea and shaping it into a clear, responsive website.</p>
+          <a class="button" href="#work" data-hero-cta><span data-content="hero.cta">See what I’ve made</span> <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="profile-column">
+          <div class="portrait">
+            <img src="images/profile/noel.jpeg" alt="Portrait of Samba Noel" data-hero-image>
+          </div>
+          <a class="button cv-button" href="documents/samba-noel-cv.pdf" download="Samba-Noel-CV.pdf" data-hero-cv><span data-content="hero.cvLabel">Download my CV</span> <span aria-hidden="true">↓</span></a>
+        </div>
+      </section>
+
+      <section class="section container" id="about" data-public-section="about">
+        <div class="section-label"><span>01</span> <span data-content="about.label">A little about me</span></div>
+        <div class="about-copy">
+          <h2 data-content="about.title">I like making the web easier to use.</h2>
+          <div data-about-paragraphs>
+            <p>I’m Samba, a web developer. I build responsive websites with HTML, CSS, JavaScript, and Bootstrap, paying attention to the details that make a page clear and comfortable to use.</p>
+            <p>This site is one example of that work. I’m continuing to develop my portfolio and add more projects as they’re ready to share.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-tint" id="what-i-do" data-public-section="services">
+        <div class="container">
+          <div class="section-label"><span>02</span> <span data-content="services.label">What I can help with</span></div>
+          <div class="services" data-services>
+            <article><h3>Website development</h3><p>Building responsive pages with semantic HTML, modern CSS, and JavaScript.</p></article>
+            <article><h3>Responsive layouts</h3><p>Making websites comfortable to use on phones, tablets, and larger screens.</p></article>
+            <article><h3>Website improvements</h3><p>Refining page structure, styling, and small interactive details.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section container" id="work" data-public-section="projects">
+        <div class="section-label"><span>03</span> <span data-content="projects.label">Selected projects</span></div>
+        <div class="section-intro">
+          <h2 data-content="projects.title">My recent work</h2>
+          <p data-content="projects.intro">Projects I built to sharpen my frontend design, layout, and interactive problem-solving skills.</p>
+        </div>
+        <div class="projects" data-projects>
+          <article class="project project--featured">
+            <div class="project-image portfolio-image"><img src="images/projects/cardgenenetor.png" alt="Report Card Generator preview"></div>
+            <p class="project-kind">Web app</p>
+            <h3>Report Card Generator</h3>
+            <p>A web app that calculates credit values and GPA automatically while generating report cards.</p>
+            <ul class="project-tools" aria-label="Built with">
+              <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Bootstrap</li>
+            </ul>
+            <div class="project-links">
+              <a class="button project-button" href="https://reportcardgenerator.netlify.app/" target="_blank" rel="noopener noreferrer">View project <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="project-image portfolio-image"><img src="images/projects/project1.png" alt="Samba Noel portfolio website preview"></div>
+            <p class="project-kind">Personal website</p>
+            <h3>Samba Noel — Portfolio</h3>
+            <p>A responsive portfolio with an introduction, photo gallery, and contact section.</p>
+            <ul class="project-tools" aria-label="Built with">
+              <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Bootstrap</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <div class="marquee" aria-label="Web development tools and focus areas" data-marquee data-public-section="marquee">
+        <div class="marquee-track" aria-hidden="true" data-marquee-track>
+          <div class="marquee-group">
+            <span>HTML</span><i>✳</i><span>CSS</span><i>✳</i><span>JavaScript</span><i>✳</i><span>Bootstrap</span><i>✳</i><span>Responsive design</span><i>✳</i><span>Thoughtful details</span><i>✳</i>
+          </div>
+          <div class="marquee-group">
+            <span>HTML</span><i>✳</i><span>CSS</span><i>✳</i><span>JavaScript</span><i>✳</i><span>Bootstrap</span><i>✳</i><span>Responsive design</span><i>✳</i><span>Thoughtful details</span><i>✳</i>
+          </div>
+        </div>
+      </div>
+
+      <section class="section section-tint" id="gallery" data-public-section="gallery">
+        <div class="container">
+          <div class="section-label"><span>04</span> <span data-content="gallery.label">Gallery</span></div>
+          <div class="section-intro">
+            <h2 data-content="gallery.title">Photos &amp; moments</h2>
+            <p data-content="gallery.intro">A few glimpses of me and the work I do.</p>
+          </div>
+          <div class="gallery-grid" data-gallery>
+            <figure class="gallery-item">
+              <img src="images/gallery/noel1.jpg" alt="Portrait of Samba Noel outdoors">
+              <figcaption><span>Personal moments</span><strong>Free time</strong></figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img src="images/gallery/work.jpeg" alt="Laptop and workspace setup">
+              <figcaption><span>Work setup</span><strong>Creative process</strong></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section container" id="tools" data-public-section="tools">
+        <div class="section-label"><span>05</span> <span data-content="tools.label">Tools</span></div>
+        <div class="tools-copy">
+          <h2 data-content="tools.title">What I used to build this site</h2>
+          <p data-tools>HTML · CSS · JavaScript · Bootstrap</p>
+        </div>
+      </section>
+
+      <section class="contact-section" id="contact" data-public-section="contact">
+        <div class="container contact-inner">
+          <div>
+            <div class="section-label"><span>06</span> <span data-content="contact.label">Say hello</span></div>
+            <h2 data-content="contact.title">Have something in mind?</h2>
+            <p data-content="contact.intro">Use the form to write a note about a website or project.</p>
+            <p class="contact-email" data-contact-email hidden></p>
+            <div class="socials" data-socials></div>
+          </div>
+          <form class="contact-form">
+            <label for="name" data-content="contact.nameLabel">Your name</label>
+            <input id="name" name="name" autocomplete="name" required>
+            <label for="email" data-content="contact.emailLabel">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+            <label for="message" data-content="contact.messageLabel">What’s on your mind?</label>
+            <textarea id="message" name="message" rows="4" required minlength="10"></textarea>
+            <button class="button" type="submit" data-content="contact.submitLabel">Check my message</button>
+            <p class="form-note" role="status" data-content="contact.formNote">Your details look good.</p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="container footer">
+      <a class="wordmark" href="#home"><span class="wordmark-name" data-site-footer-brand>Samba Noel</span><span>.</span></a>
+      <p><span data-site-footer-initials>S.N.N</span>© <span id="year"></span></p>
+      <a class="footer-cv" href="documents/samba-noel-cv.pdf" download="Samba-Noel-CV.pdf" data-footer-cv data-content="footer.cvLabel">Download CV ↓</a>
+      <a href="#home" data-footer-top data-content="footer.backToTop">Back to top ↑</a>
+    </footer>
+  </body>
+</html>
